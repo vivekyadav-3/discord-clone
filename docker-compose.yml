@@ -1,0 +1,28 @@
+services:
+  discord-postgres:
+    image: postgres:15-alpine
+    container_name: discord-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: discordclone
+    ports:
+      - "5433:5432"
+    volumes:
+      - discord-postgres-data:/var/lib/postgresql/data
+
+  discord-redis:
+    image: redis:7-alpine
+    container_name: discord-redis
+    restart: always
+    # Persist data across container restarts so reactions survive local restarts
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - discord-redis-data:/data
+
+volumes:
+  discord-postgres-data:
+  discord-redis-data:
